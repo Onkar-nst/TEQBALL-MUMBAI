@@ -48,7 +48,7 @@ export default function JoinPage() {
             <SectionHead eyebrow="Contact" title={<>Talk to the <span className="accent">club</span></>} lede="Prefer to speak to someone directly? Reach the club by email, phone or WhatsApp, or send us a message on Instagram." />
           </div>
           <ul className="contact-list">
-            <li><a href={`mailto:${CLUB.email}`}><span className="ic"><Mail /></span><span><small>Email</small><b>{CLUB.email}</b></span></a></li>
+            <li><a href={`mailto:${CLUB.email}`}><span className="ic"><Mail /></span><span><small>Email</small><b>{CLUB.email.split("@")[0]}@<wbr />{CLUB.email.split("@")[1]}</b></span></a></li>
             <li><a href={CLUB.phoneHref}><span className="ic"><Phone /></span><span><small>Phone</small><b>{CLUB.phone}</b></span></a></li>
             <li><a href={CLUB.whatsapp} target="_blank" rel="noopener noreferrer"><span className="ic"><WhatsApp /></span><span><small>WhatsApp</small><b>Message the club</b></span></a></li>
             <li><a href={CLUB.instagram} target="_blank" rel="noopener noreferrer"><span className="ic"><Instagram /></span><span><small>Instagram</small><b>@teqballmumbai</b></span></a></li>

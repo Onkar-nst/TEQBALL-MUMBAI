@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero, SectionHead, CtaBand, Btn } from "@/components/ui";
+import { ArrowRight } from "@/components/icons";
 import { PARTNERS, PARTNERED_WITH, BRANDS, CLUB } from "@/data";
 
 export const metadata: Metadata = {
@@ -26,7 +27,11 @@ export default function SponsorsPage() {
               <div className="partner-tile" key={p.name}>
                 <span className="role">{p.role}</span>
                 <div>
-                  <h3>{p.name}</h3>
+                  <h3>
+                    <a className="partner-site" href={p.url} target="_blank" rel="noopener noreferrer">
+                      {p.name}<ArrowRight />
+                    </a>
+                  </h3>
                   <p>{p.desc}</p>
                 </div>
               </div>

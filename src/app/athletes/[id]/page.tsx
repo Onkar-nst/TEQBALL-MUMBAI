@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import Jersey from "@/components/Jersey";
 import { notFound } from "next/navigation";
 import { ALL_PEOPLE, ATHLETES, getPerson, medalCount, partnerOf, personHref, recordsFor, splitName } from "@/data";
 import { PlayerCard, ResultBadge, SectionHead, CtaBand, Btn } from "@/components/ui";
@@ -69,9 +69,8 @@ export default async function AthletePage({ params }: { params: Promise<{ id: st
               ))}
             </div>
           </div>
-          <div className="profile-plate" aria-hidden>
-            <Image className="crest-wm" src="/images/crest.png" alt="" width={360} height={360} />
-            <span className="mono">{p.initials}</span>
+          <div className="profile-plate profile-plate--jersey" aria-hidden>
+            <Jersey surname={last} uid={p.id} />
           </div>
         </div>
       </section>

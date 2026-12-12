@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CountUp } from "./CountUp";
+import Jersey from "./Jersey";
 import { ArrowRight, Medal } from "./icons";
 import { medalCount, resultKind, resultLabel, splitName, type Person } from "@/data";
 
@@ -119,7 +120,7 @@ export function PlayerCard({ p }: { p: Person }) {
           {isChamp && <span className="pill pill--gold">National champion</span>}
           {!isChamp && isIntl && <span className="pill">International</span>}
         </div>
-        <span className="mono" aria-hidden>{p.initials}</span>
+        <div className="player-jersey" aria-hidden><Jersey surname={last} uid={`card-${p.id}`} /></div>
         {(m.gold + m.silver + m.bronze) > 0 && (
           <div className="player-medals" aria-label="National medals">
             {m.gold > 0 && <span className="medal-chip g"><Medal />{m.gold}</span>}

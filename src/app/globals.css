@@ -604,8 +604,8 @@ table.data a:hover, .champ .cap a:hover { color: var(--red); }
   .mobile-menu .btn { width: 100%; margin-top: 28px; }
 
   .section { padding: 80px 0; }
-  .split { grid-template-columns: 1fr; gap: 44px; }
-  .split--wide, .split--aside { grid-template-columns: 1fr; }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .split--wide, .split--aside { grid-template-columns: minmax(0, 1fr); }
   .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-bar-inner { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(2) { border-right: 0; }
@@ -956,7 +956,7 @@ h4 { font-size: 17px; }
 .profile-hero .first { font-size: clamp(22px, 2.2vw, 30px); }
 h2 { font-size: clamp(30px, 2.7vw, 40px); line-height: 1.05; }
 .lede { font-size: 17px; line-height: 1.7; }
-.section { padding: 96px 0; }
+.section { padding: 82px 0; }
 .section-head { margin-bottom: 40px; }
 .section-head .lede { max-width: 62ch; margin-top: 14px; }
 .stat { padding: 26px 28px; }
@@ -970,7 +970,7 @@ h2 { font-size: clamp(30px, 2.7vw, 40px); line-height: 1.05; }
 .nav-panel a:hover small, .nav-panel a.active small { color: rgba(255,255,255,0.7); }
 
 /* --- Feature band (dark): Asian Youth Games on home --- */
-.feature-band { background: var(--ink); color: #fff; padding: 96px 0; }
+.feature-band { background: var(--ink); color: #fff; padding: 82px 0; }
 .feature-band .eyebrow { color: var(--red); }
 .feature-band h2 { color: #fff; max-width: 18ch; }
 .feature-top { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; padding-bottom: 52px; border-bottom: 1px solid rgba(255,255,255,0.12); }
@@ -1053,8 +1053,8 @@ h2 { font-size: clamp(30px, 2.7vw, 40px); line-height: 1.05; }
 .result-badge { height: 24px; min-width: 0; padding: 0 10px; font-family: var(--font-body), system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
 
 /* --- Call-to-action band: photo, overlay, quick links --- */
-.cta-section { padding: 80px 0; }
-.section--alt + .cta-section, .feature-band + .cta-section { padding-top: 80px; }
+.cta-section { padding: 68px 0; }
+.section--alt + .cta-section, .feature-band + .cta-section { padding-top: 68px; }
 .cta-band { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; padding: 64px; background: var(--ink); color: #fff; }
 .cta-band::before { content: ""; position: absolute; inset: 0; z-index: 1; display: block; background: linear-gradient(90deg, rgba(11,12,15,0.97) 0%, rgba(11,12,15,0.86) 55%, rgba(11,12,15,0.72) 100%); }
 .cta-main, .cta-links { position: relative; z-index: 2; }
@@ -1069,7 +1069,7 @@ h2 { font-size: clamp(30px, 2.7vw, 40px); line-height: 1.05; }
 .cta-links b { display: block; color: #fff; font-size: 17px; font-weight: 600; }
 .cta-links small { display: block; color: rgba(255,255,255,0.6); font-size: 14px; margin-top: 2px; }
 .cta-links svg { width: 18px; height: 18px; color: var(--red); flex-shrink: 0; }
-@media (max-width: 960px) { .cta-band { grid-template-columns: 1fr; gap: 36px; padding: 44px 28px; } .cta-section { padding: 56px 0; } }
+@media (max-width: 960px) { .cta-band { grid-template-columns: 1fr; gap: 36px; padding: 44px 28px; } .cta-section { padding: 48px 0; } }
 
 /* --- Athlete cards: lighter monogram --- */
 .player-visual .mono { font-size: 84px; font-weight: 700; }
@@ -1279,7 +1279,74 @@ table.data th { background: var(--bg-alt); color: var(--muted); font-family: var
 
 /* --- Club partners: four tiles share the full width (no empty space on the right), kept short --- */
 .partner-logo .partner-logo-box { aspect-ratio: 16 / 6; }
-.partner-logo-box img { padding: 12px 20px; }
+.partner-logo-box img { padding: 8px 30px; }
 .partner-logo b { font-size: 15px; }
 @media (min-width: 961px) { .partner-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 20px; } }
 @media (max-width: 960px) { .partner-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* --- Partners page: partner names link to the company's website (opens in a new tab) --- */
+.partner-tile h3 .partner-site { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; background: linear-gradient(var(--red), var(--red)) 0 100% / 0 2px no-repeat; transition: background-size 0.3s var(--ease), color 0.2s ease; }
+.partner-tile h3 .partner-site svg { width: 0.62em; height: 0.62em; flex-shrink: 0; color: var(--red); transform: rotate(-45deg); transition: transform 0.25s var(--ease); }
+.partner-tile h3 .partner-site:hover { color: var(--red); background-size: 100% 2px; }
+.partner-tile h3 .partner-site:hover svg { transform: rotate(-45deg) translateX(3px); }
+.partner-tile h3 .partner-site:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+/* --- Athlete profile: club jersey (back view, surname) in place of the initials --- */
+.profile-plate--jersey { place-items: center; padding: 28px 24px 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(227,27,48,0.28), transparent 70%),
+    linear-gradient(165deg, #17181c 0%, #0b0c0f 70%); }
+.profile-plate--jersey .jersey { width: 84%; max-height: 92%; height: auto; filter: drop-shadow(0 18px 30px rgba(0,0,0,0.55)); }
+.jersey .j-body { fill: #111216; stroke: rgba(255,255,255,0.12); stroke-width: 1.5; }
+.jersey .j-red { fill: var(--red); }
+.jersey .j-red-dark { fill: #a8101f; }
+.jersey .j-collar { fill: var(--red); }
+.jersey .j-name { font-family: var(--font-display), sans-serif; font-weight: 800; fill: #fff; letter-spacing: 0.04em; }
+.jersey .j-rule { fill: var(--red); }
+.jersey .j-club { font-family: var(--font-body), system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.28em; fill: rgba(255,255,255,0.5); }
+
+/* --- Contact list: long values (e.g. the email address) wrap instead of pushing the section off-screen on phones --- */
+.contact-list a > span:last-child, .contact-list div > span:last-child { min-width: 0; }
+.contact-list b { display: block; overflow-wrap: anywhere; }
+@media (max-width: 400px) {
+  .contact-list .ic { width: 44px; height: 44px; }
+  .contact-list a, .contact-list div { gap: 14px; }
+  .contact-list b { font-size: 16px; }
+}
+
+/* --- Player cards: club jersey with the surname (as on the athlete profile) in place of the initials --- */
+.player-jersey { position: relative; width: 66%; margin-top: -2%; transition: transform 0.4s var(--ease); }
+.player-jersey .jersey { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 24px rgba(0,0,0,0.55)); }
+.player-card:hover .player-jersey { transform: translateY(-4px) scale(1.04); }
+@media (max-width: 640px) { .player-jersey { width: 80%; margin-top: 0; } }
+
+/* --- Athlete profile, phones only: "Results on record" as a dark total bar under the medal tiles --- */
+@media (max-width: 640px) {
+  .profile-stats .ps:last-child { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 16px;
+    margin: 6px 0 20px; padding: 16px 20px !important; background: var(--ink); border-top: 0 !important; border-left: 4px solid var(--red) !important; }
+  .profile-stats .ps:last-child .n { color: #fff; font-size: 38px; }
+  .profile-stats .ps:last-child .l { margin-top: 0; color: rgba(255,255,255,0.75); }
+}
+
+/* --- Club partners label: highlighted as a solid red tag so it reads clearly on black --- */
+.partner-strip .label { display: inline-flex; align-items: center; justify-self: start; align-self: center; padding: 10px 16px; background: var(--red); color: #fff;
+  font-family: var(--font-body), system-ui, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; line-height: 1; white-space: nowrap; }
+
+/* --- Home "Asian Youth Games" feature band: stacks on tablets and phones --- */
+@media (max-width: 960px) {
+  .feature-band { padding: 61px 0; }
+  .feature-top { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 36px; }
+  .feature-band h2 { max-width: none; }
+  .feature-stats div { padding: 32px 20px 0; }
+  .feature-stats dt { font-size: 42px; }
+}
+@media (max-width: 640px) {
+  .feature-band { padding: 48px 0; }
+  .feature-top p { font-size: 16px; }
+  .feature-stats { grid-template-columns: minmax(0, 1fr); }
+  .feature-stats div, .feature-stats div:first-child { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 18px; padding: 22px 0; border-left: 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .feature-stats div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .feature-stats dt { font-size: 34px; }
+  .feature-stats dt::after { margin-top: 10px; }
+  .feature-stats dd { margin: 0; font-size: 14.5px; max-width: none; }
+}
