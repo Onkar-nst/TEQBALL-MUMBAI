@@ -1,22 +1,17 @@
 import Link from "next/link";
-import Image from "next/image";
 import { CountUp } from "./CountUp";
 import Jersey from "./Jersey";
 import { ArrowRight, Medal } from "./icons";
 import { medalCount, resultKind, resultLabel, splitName, type Person } from "@/data";
 
+// First section of every inner page: red-and-black gradient (no photo), breadcrumb, title and subtitle.
 export function PageHero({
-  title, sub, crumb, image, imageAlt, children,
+  title, sub, crumb, children,
 }: {
-  title: React.ReactNode; sub?: string; crumb?: string; image?: string; imageAlt?: string; children?: React.ReactNode;
+  title: React.ReactNode; sub?: string; crumb?: string; children?: React.ReactNode;
 }) {
   return (
-    <section className={`page-hero${image ? " page-hero--image" : ""}`}>
-      {image ? (
-        <div className="page-hero-bg"><Image src={image} alt={imageAlt ?? ""} fill priority sizes="100vw" /></div>
-      ) : (
-        <Image className="page-hero-crest" src="/images/crest.png" alt="" width={420} height={420} aria-hidden />
-      )}
+    <section className="page-hero">
       <div className="container">
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link><span aria-hidden>/</span><span>{crumb ?? title}</span>

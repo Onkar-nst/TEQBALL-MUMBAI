@@ -18,9 +18,9 @@ export default function SportPage() {
         <div className="container">
           <p className="lede" style={{ maxWidth: 900, marginBottom: 40 }}>Teqball is a football-based sport played on a specially designed, curved table. It can be played in singles (one versus one) or doubles (two versus two), using a football and permitted body parts such as the feet, legs, head and chest. Players cannot use their hands or arms. The aim is to return the ball onto the opponent&apos;s side of the table while following the rules on touches, service and court positioning. Teqball combines ball control, coordination, timing, agility and tactical decision-making, and is played recreationally as well as competitively around the world.</p>
           <div className="grid grid-3 reveal-group">
-            <div className="card"><div className="icon"><Ball /></div><h3>How you play</h3><p>Two players or pairs use football touches (no hands) to return the ball across a curved table, scoring points like table tennis.</p></div>
-            <div className="card"><div className="icon"><Star /></div><h3>Why footballers play it</h3><p>Ball control, first touch, coordination, concentration and decision-making: the technical core of the game, trained in a small space.</p></div>
-            <div className="card"><div className="icon"><Users /></div><h3>Who can play</h3><p>Beginners through elite athletes. The table adapts the game to every level, with no age or gender restrictions.</p></div>
+            <div className="card card--bgicon"><Ball className="card-bg-icon" /><h3>How you play</h3><p>Two players or pairs use football touches (no hands) to return the ball across a curved table, scoring points like table tennis.</p></div>
+            <div className="card card--bgicon"><Star className="card-bg-icon" /><h3>Why footballers play it</h3><p>Ball control, first touch, coordination, concentration and decision-making: the technical core of the game, trained in a small space.</p></div>
+            <div className="card card--bgicon"><Users className="card-bg-icon" /><h3>Who can play</h3><p>Beginners through elite athletes. The table adapts the game to every level, with no age or gender restrictions.</p></div>
           </div>
         </div>
       </section>
@@ -45,7 +45,7 @@ export default function SportPage() {
           <SectionHead eyebrow="A medal sport in Asia" title={<>On the programme at Asia&apos;s <span className="accent">biggest games</span></>} lede="Teqball is a medal sport at multi-sport games organised by the Olympic Council of Asia, giving Indian athletes a real route to compete for medals on the Asian stage." />
           <div className="grid grid-3 reveal-group">
             {MEDAL_GAMES.map((g) => (
-              <div className="card" key={g.name}><div className="icon"><Trophy /></div><h3>{g.name}</h3><p>{g.desc}</p></div>
+              <div className="card card--bgicon" key={g.name}><Trophy className="card-bg-icon" /><h3>{g.name}</h3><p>{g.desc}</p></div>
             ))}
           </div>
         </div>

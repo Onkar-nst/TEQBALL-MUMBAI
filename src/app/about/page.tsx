@@ -49,7 +49,7 @@ const JOURNEY = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero crumb="About" title="About the club" sub="Discover teqball. Develop your game. Compete for something bigger." image="/images/nationals-nashik-2025.jpg" imageAlt="The Teqball Mumbai squad at the 2025 National Championship" />
+      <PageHero crumb="About" title="About the club" sub="Discover teqball. Develop your game. Compete for something bigger." />
 
       <section className="section">
         <div className="container split">

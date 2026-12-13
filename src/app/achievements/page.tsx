@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function AchievementsPage() {
   return (
     <>
-      <PageHero crumb="Achievements" title="Achievements" sub="The official record of Teqball Mumbai: every championship, international appearance and selection trial, season by season." image="/images/nationals-nashik-2025.jpg" imageAlt="The squad at the 6th Teqball Open National Championship, Nashik, June 2025" />
+      <PageHero crumb="Achievements" title="Achievements" sub="The official record of Teqball Mumbai: every championship, international appearance and selection trial, season by season." />
       <StatBar stats={[
         { n: String(NATIONAL_MEDALS.gold), l: "National gold medals" },
         { n: String(NATIONAL_MEDALS.silver), l: "National silver medals" },

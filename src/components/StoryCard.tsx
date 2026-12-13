@@ -4,8 +4,9 @@ import type { Story } from "@/data/stories";
 import { ArrowRight } from "./icons";
 
 // variant: "feature" = large photo card, "compact" = horizontal card with a
-// number tile (both used on the home page); default = the standard grid card.
-export default function StoryCard({ s, variant }: { s: Story; variant?: "feature" | "compact" }) {
+// number tile (both used on the home page), "stat" = number-tile card (Stories page);
+// default = the standard grid card.
+export default function StoryCard({ s, variant }: { s: Story; variant?: "feature" | "compact" | "stat" }) {
   const sizes = variant === "feature"
     ? "(max-width: 960px) 100vw, 700px"
     : "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 400px";

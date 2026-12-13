@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 };
 
 const SKILLS = [
-  { icon: <Ball />, t: "First touch", d: "Every point demands a clean, controlled first contact with a ball that arrives off a curved surface." },
-  { icon: <Target />, t: "Precision", d: "Placing the ball on a 3 × 1.7 m table, over a net, with any part of the body except the hands." },
-  { icon: <Bolt />, t: "Decision-making", d: "Three touches at most, never the same body part twice in a row: players think fast and under pressure." },
-  { icon: <Users />, t: "Coordination", d: "Balance, agility and body control on both sides, and partner coordination in doubles." },
+  { Icon: Ball, t: "First touch", d: "Every point demands a clean, controlled first contact with a ball that arrives off a curved surface." },
+  { Icon: Target, t: "Precision", d: "Placing the ball on a 3 × 1.7 m table, over a net, with any part of the body except the hands." },
+  { Icon: Bolt, t: "Decision-making", d: "Three touches at most, never the same body part twice in a row: players think fast and under pressure." },
+  { Icon: Users, t: "Coordination", d: "Balance, agility and body control on both sides, and partner coordination in doubles." },
 ];
 
 export default function FootballPage() {
@@ -23,7 +23,7 @@ export default function FootballPage() {
         <div className="container">
           <SectionHead eyebrow="Teqball & football" title={<>Built on <span className="accent">football</span> skills</>} lede="The sport was invented by a former footballer, launched by Ronaldinho, and is used by players and coaches as a technical training tool." />
           <div className="grid grid-4 reveal-group">
-            {SKILLS.map((s) => <div className="card" key={s.t}><div className="icon">{s.icon}</div><h3>{s.t}</h3><p>{s.d}</p></div>)}
+            {SKILLS.map((s) => <div className="card card--bgicon" key={s.t}><s.Icon className="card-bg-icon" /><h3>{s.t}</h3><p>{s.d}</p></div>)}
           </div>
         </div>
       </section>
